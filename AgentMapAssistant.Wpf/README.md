@@ -5,11 +5,14 @@ red") and watch them run as a validated, previewed and recorded GeoKernel workfl
 planner (an LLM, or the offline demo) only proposes a **workflow DSL v2** plan (ADR-0007);
 GeoKernel validates it, the plan is shown before anything runs, steps that change data need
 your confirmation of that exact plan, and every executed workflow can be undone and is
-recorded with hash-chained provenance. WPF port of the Qt `AgentMapAssistant` example;
-the conversation (planner, evaluate, run, undo, provenance) is shared with the
-[Winforms version](../AgentMapAssistant.Winforms/README.md) in
-[`AgentConversation.cs`](../Common/AgentMap/AgentConversation.cs), on top of
-GeoKernel.NET's `GisAgent` and `GisLlm.Propose`.
+recorded with hash-chained provenance. WPF port of the Qt `AgentMapAssistant` example.
+The chat is GeoKernel.NET's `GisAgentPanel` control (conversation, plan preview, Run /
+Confirm and run, Discard, Undo last, Provenance) over `GisAgentConversation`; the example only
+adds the map and [`AgentDemo.cs`](../Common/AgentMap/AgentDemo.cs) (data, prepared plans and
+sample requests), shared with the [Winforms version](../AgentMapAssistant.Winforms/README.md).
+
+`AgentMapAssistant.Wpf.exe --smoke` runs the six sample requests offline (confirming the two
+that change data), undoes the last one, prints the results and quits.
 
 ## Requirements and build
 
