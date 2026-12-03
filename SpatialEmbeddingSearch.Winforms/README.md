@@ -9,16 +9,12 @@ GeoKernel.NET's `SpatialEmbeddingIndex` and `GeoKernelCoordinateSystemFactory.Tr
 
 ## Requirements and build
 
-Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. `SpatialEmbeddingIndex` ships after
-GeoKernel.NET **1.5.40**. Until the next release, build against the GeoKernel.NET sources and put a
-native GeoKernel runtime on `PATH`:
+Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The published
+GeoKernel.NET **1.5.41** NuGet package and its native runtime are restored automatically.
 
 ```powershell
-$env:Path = "D:\projects\GeoKernel\outputs\build\Release;" + $env:Path
-dotnet run -c Release --project SpatialEmbeddingSearch.Winforms -p:GeoKernelNetSource=D:/projects/GeoKernel.NET
+dotnet run -c Release --project SpatialEmbeddingSearch.Winforms
 ```
-
-After the release, use the NuGet package instead: `-p:GeoKernelSdkVersion=<version>`.
 
 ## What the filters do
 

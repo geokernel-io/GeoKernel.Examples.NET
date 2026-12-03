@@ -9,16 +9,12 @@ the [Windows Forms version](../VlmImageQA.Winforms/README.md) in
 
 ## Requirements and build
 
-Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The VLM assistant API ships
-after GeoKernel.NET **1.5.40**. Until the next release, build against the GeoKernel.NET sources
-and put a native GeoKernel runtime with the API on `PATH`:
+Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The published
+GeoKernel.NET **1.5.41** NuGet package and its native runtime are restored automatically.
 
 ```powershell
-$env:Path = "D:\projects\GeoKernel\outputs\build\Release;" + $env:Path
-dotnet run -c Release --project VlmImageQA.Wpf -p:GeoKernelNetSource=D:/projects/GeoKernel.NET
+dotnet run -c Release --project VlmImageQA.Wpf
 ```
-
-After the release, use the NuGet package instead: `-p:GeoKernelSdkVersion=<version>`.
 
 **Data and model.** At startup the example downloads
 `almere_oosterwold_series_2016_2025_v1.zip` from GeoKernel.SampleData v1 (56 MB; the 2025 photo,

@@ -16,17 +16,12 @@ two that change data), undoes the last one, prints the results and quits.
 
 ## Requirements and build
 
-Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The agent API ships after
-GeoKernel.NET **1.5.40**; until the next release, build against the GeoKernel.NET sources
-and put a native GeoKernel runtime with the agent API on `PATH`:
+Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The published
+GeoKernel.NET **1.5.41** NuGet package and its native runtime are restored automatically.
 
 ```powershell
-$env:Path = "D:\projects\GeoKernel\outputs\build\Release;" + $env:Path
-dotnet run -c Release --project AgentMapAssistant.Winforms -p:GeoKernelNetSource=D:/projects/GeoKernel.NET
+dotnet run -c Release --project AgentMapAssistant.Winforms
 ```
-
-After the release, use the NuGet package instead: `-p:GeoKernelSdkVersion=<version>`.
-Without either property the build stops with an explanation.
 
 ## Planner: offline demo or an LLM
 

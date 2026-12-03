@@ -10,17 +10,12 @@ GeoKernel.NET's `GeoKernelAI.ClassifyPointCloudAsync` (C ABI `GeoKernelAI_Classi
 
 ## Requirements and build
 
-Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The point cloud classifier ships
-after GeoKernel.NET **1.5.40**; until the next release, build against the GeoKernel.NET sources:
+Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The published
+GeoKernel.NET **1.5.41** NuGet package and its native runtime are restored automatically.
 
 ```powershell
-dotnet build -c Release PointCloudClassification.Wpf -p:GeoKernelNetSource=<GeoKernel.NET sources>
+dotnet run -c Release --project PointCloudClassification.Wpf
 ```
-
-and copy a native GeoKernel runtime that contains the classifier next to the executable (as the
-NuGet package does). On `PATH` alone, Windows' own `System32\onnxruntime.dll` is found before the
-runtime's ONNX Runtime. After the release, use the NuGet package instead:
-`-p:GeoKernelSdkVersion=<version>`. Without either property the build stops with an explanation.
 
 ## Workflow
 

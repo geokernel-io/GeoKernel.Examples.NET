@@ -10,17 +10,12 @@ workflow (sample data, native search, presets, framing the result) is shared wit
 
 ## Requirements and build
 
-Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The find-similar API ships after
-GeoKernel.NET **1.5.40**; until the next release, build against the GeoKernel.NET sources and put
-a native GeoKernel runtime with the API on `PATH`:
+Requires Windows x64, .NET SDK 10 and a valid GeoKernel license. The published
+GeoKernel.NET **1.5.41** NuGet package and its native runtime are restored automatically.
 
 ```powershell
-$env:Path = "D:\projects\GeoKernel\outputs\build\Release;" + $env:Path
-dotnet run -c Release --project SimilaritySearch.Wpf -p:GeoKernelNetSource=D:/projects/GeoKernel.NET
+dotnet run -c Release --project SimilaritySearch.Wpf
 ```
-
-After the release, use the NuGet package instead: `-p:GeoKernelSdkVersion=<version>`. Without
-either property the build stops with an explanation.
 
 At startup the example downloads `flevoland_alphaearth_2024_80m_v1.zip` from
 GeoKernel.SampleData v1 (31 MB, SHA-256 checked, cached and shared with the other GeoAI
